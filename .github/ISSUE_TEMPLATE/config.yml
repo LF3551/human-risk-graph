@@ -6,3 +6,6 @@ contact_links:
   - name: Try it in the browser first
     url: https://lf3551.github.io/human-risk-graph/
     about: Live demo reports, to check how a result is meant to look.
+  - name: Questions and ideas
+    url: https://github.com/LF3551/human-risk-graph/discussions
+    about: Ask a question, share how you use HRG, or discuss an idea before opening an issue.

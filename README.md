@@ -25,7 +25,8 @@
   <a href="docs/privacy.md">Privacy · GDPR</a> ·
   <a href="docs/validation-hrg3.md">Validation</a> ·
   <a href="docs/model.md">Model</a> ·
-  <a href="https://doi.org/10.5281/zenodo.20260930">Paper</a>
+  <a href="https://doi.org/10.5281/zenodo.20260930">Paper</a> ·
+  <a href="https://github.com/LF3551/human-risk-graph/discussions">Discussions</a>
 </p>
 
 # Human Risk Graph
