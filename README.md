@@ -24,6 +24,7 @@
   <a href="docs/compliance.md">ISO 27001 · SOC 2 · DORA</a> ·
   <a href="docs/privacy.md">Privacy · GDPR</a> ·
   <a href="docs/validation-hrg3.md">Validation</a> ·
+  <a href="docs/study-two-person.md">Study</a> ·
   <a href="docs/model.md">Model</a> ·
   <a href="https://doi.org/10.5281/zenodo.20260930">Paper</a> ·
   <a href="https://github.com/LF3551/human-risk-graph/discussions">Discussions</a>
@@ -155,6 +156,14 @@ following year 4.8 times as often (95% CI 1.5–15.3) as those with two or more 
 authors; a commit-based truck factor gave 1.9 (0.9–4.3).
 Adjusted for release activity the ratio is 2.7 with an interval that includes 1, so part
 of the effect is project activity.
+
+How common is a two-person rule over publishing? In a [preregistered study](docs/study-two-person.md)
+of the 1,000 most downloaded PyPI packages (609 projects included), the latest release of 2
+projects was observed passing through a GitHub environment that enforces one; 277 releases
+(45%) carry no attestation, so their path cannot be observed. Where publishers are visible,
+70% of projects had a single person publishing in a year, and 28 projects (4.6%) name a
+reviewer with no activity seen in the repository for 90 days who could approve their own
+release.
 
 ```yaml
 - from: lead
