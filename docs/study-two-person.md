@@ -303,6 +303,8 @@ started on 2026-11-14 (T0 = 2026-11-14) and finished the same day, with hrg 0.16
 Everything above the line is the protocol as registered. Aggregates:
 [benchmark/two-person/results.json](../benchmark/two-person/results.json); measurement
 check: [benchmark/two-person/measurement-check.json](../benchmark/two-person/measurement-check.json).
+Write-up with diagrams and V2 hardening blueprint:
+[Who Can Ship It Alone?](https://www.alekseialeinikov.com/en/blog/topics/security/pypi-supply-chain-security-two-person-rule-study).
 Per-repository rows are not published (see Publication and disclosure).
 
 ### Sample

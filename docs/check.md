@@ -111,3 +111,11 @@ anywhere.
 - **GitHub only.** Publishers are seen through GitHub releases and deployments; PyPI does
   not publish who uploaded a file. Releases from GitLab or other CI show as O or U.
 - **Team reviewers** are counted but not checked for activity: team members are not public.
+
+## Background
+
+`hrg check` implements the PEP 740 and GitHub Environment checks from the
+[preregistered PyPI two-person publishing study](study-two-person.md)
+([doi:10.17605/OSF.IO/J8ZFG](https://doi.org/10.17605/OSF.IO/J8ZFG)). For an illustrated
+walkthrough of the results and a step-by-step GitHub Actions `V2` hardening guide, see
+[Who Can Ship It Alone?](https://www.alekseialeinikov.com/en/blog/topics/security/pypi-supply-chain-security-two-person-rule-study).

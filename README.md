@@ -184,7 +184,7 @@ projects was observed passing through a GitHub environment that enforces one; 27
 (45%) carry no attestation, so their path cannot be observed. Where publishers are visible,
 70% of projects had a single person publishing in a year, and 28 projects (4.6%) name a
 reviewer with no activity seen in the repository for 90 days who could approve their own
-release.
+release ([full write-up and V2 hardening blueprint](https://www.alekseialeinikov.com/en/blog/topics/security/pypi-supply-chain-security-two-person-rule-study)).
 
 ```yaml
 - from: lead
