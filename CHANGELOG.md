@@ -5,6 +5,12 @@ All notable changes to Human Risk Graph will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### 🔬 Research
+
+- Results of the preregistered study [docs/study-two-person.md](docs/study-two-person.md) ([OSF](https://doi.org/10.17605/OSF.IO/J8ZFG)), 609 projects among the 1,000 most downloaded PyPI packages at 2026-11-14: the latest release of 2 projects was observed passing through a two-person gate and 8 projects configure one; 277 latest releases (45.5%) are not attested, so their path is not observable; 319 of 453 projects (70.4%) with a publisher visible on GitHub had a single one; 28 projects (4.6%) have dormant solo authority; 147 of 308 (47.7%) rely on a single reviewer in practice. A manual check of 40 projects agreed on all three recorded classes for 36. Aggregates in `benchmark/two-person/`; per-repository rows are not published.
+
 ## [0.17.0] - 2026-11-14
 
 ### ✨ Added

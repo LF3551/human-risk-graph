@@ -281,6 +281,16 @@ aggregates only.
 Any change after registration is listed here with its reason and its effect on the
 results.
 
+- **A check before notifying.** Before the private messages were sent, the reviewers of
+  the 28 projects with dormant solo authority were looked up in the repository's public
+  events, to avoid telling a project that an active maintainer is dormant. For one project
+  the reviewer had been active within 90 days, and the project was not told. Effect on the
+  results: none; the project stays counted under dormant solo authority, as measured.
+- **A follow-up after the messages.** The protocol does not describe what happens after
+  disclosure. Four weeks later the state of the reports, the maintainers' replies and the
+  environments of the 28 projects were read again and are reported under "Disclosure", as
+  a description added after the fact. Effect on the results: none.
+
 ---
 
 ## Results
@@ -288,6 +298,178 @@ results.
 Registered on OSF on 2026-11-14 at 11:09 UTC, before data collection:
 [doi:10.17605/OSF.IO/J8ZFG](https://doi.org/10.17605/OSF.IO/J8ZFG), with this protocol
 (SHA-256 `b432b2cb…3ccfb`) and the code at tag `two-person-protocol`. Data collection
-started on 2026-11-14 (T0 = 2026-11-14).
+started on 2026-11-14 (T0 = 2026-11-14) and finished the same day, with hrg 0.16.0.
 
-Results are added here after the run.
+Everything above the line is the protocol as registered. Aggregates:
+[benchmark/two-person/results.json](../benchmark/two-person/results.json); measurement
+check: [benchmark/two-person/measurement-check.json](../benchmark/two-person/measurement-check.json).
+Per-repository rows are not published (see Publication and disclosure).
+
+### Sample
+
+Of the 1,000 packages, **609 projects** were included.
+
+| Excluded | Packages |
+|---|---:|
+| No PyPI upload in the 365 days before T0 | 190 |
+| Same repository as a higher-ranked package | 108 |
+| No GitHub repository in the PyPI metadata | 88 |
+| Repository archived | 5 |
+
+### RQ1: two-person gate
+
+**Primary outcome.** The latest release of **607 / 609 (99.7%, 95% CI 98.8–99.9)**
+projects was not observed passing through a two-person gate. The median age of the latest
+release at T0 was 30 days.
+
+| Path of the latest release | Projects |
+|---|---:|
+| V2: every file through a two-person gate | 2 (0.3%) |
+| V1: gated, self-approval or administrator bypass allowed | 79 (13.0%) |
+| V0: attested, ungated environment or none | 227 (37.3%) |
+| O: attested by another publisher | 24 (3.9%) |
+| P: only some files attested | 0 (0.0%) |
+| U: no file attested: not observable | 277 (45.5%) |
+
+**Configured gate.** 601 / 609 (98.7%, 95% CI 97.4–99.3) projects have no
+publishing environment with a two-person gate.
+
+| Configured gate | Projects | V2 | V1 | V0 | O | U |
+|---|---:|---:|---:|---:|---:|---:|
+| G2: a publishing environment with a two-person gate | 8 (1.3%) | 2 | 0 | 2 | 1 | 3 |
+| G1: gated, self-approval or administrator bypass allowed | 98 (16.1%) | 0 | 76 | 11 | 1 | 10 |
+| G0: publishing environments, none gated | 211 (34.6%) | 0 | 0 | 156 | 10 | 45 |
+| NE: no publishing environment visible | 292 (47.9%) | 0 | 3 | 58 | 12 | 219 |
+
+No release had only some of its files attested (P). Of the 8 projects that configure a two-person
+gate, 2 published their latest release through it; of the 98 with a gate that allows
+self-approval or administrator bypass, 76 published through a gated environment.
+
+*Sensitivity (every gated environment counted, whatever its name):* G2 9 (1.5%),
+G1 104 (17.1%), G0 211 (34.6%), NE 285 (46.8%).
+
+### RQ2: single publisher
+
+Among the 453 projects with at least one human publisher seen on GitHub in the year
+before T0, **319 / 453 (70.4%, 95% CI 66.1–74.4)** had exactly one. 156 projects had no
+publisher visible on GitHub and are not in the denominator.
+
+### RQ3: dormant authority
+
+- Among the 65 projects with a gated publishing environment that names at least one user
+  as reviewer, **31 / 65 (47.7%, 95% CI 36.0–59.6)** name a reviewer with no
+  activity seen in the repository in the 90 days before T0.
+- Among all included projects, **28 / 609 (4.6%, 95% CI 3.2–6.6)** have dormant
+  solo authority: such a reviewer on an environment that allows self-approval.
+- 41 projects name only teams as reviewers and cannot be assessed.
+
+*Sensitivity (180 days):* 23 / 65 (35.4%, 95% CI 24.9–47.5) and
+20 / 609 (3.3%, 95% CI 2.1–5.0).
+
+### RQ4: review concentration
+
+Among the 308 projects with at least 10 approved pull requests among the 50 most
+recent merged ones, **147 / 308 (47.7%, 95% CI 42.2–53.3)** rely on a single reviewer in
+practice (fewer than 2 effective approvers). Among those whose default branch visibly
+requires an approving review: 17 / 61 (27.9%, 95% CI 18.2–40.2).
+
+### Exploratory
+
+| Group | RQ1: not observed through a two-person gate | RQ2: single publisher |
+|---|---|---|
+| Owner is an organization | 426 / 428 (99.5%, 95% CI 98.3–99.9) | 185 / 314 (58.9%, 95% CI 53.4–64.2) |
+| Owner is a user account | 181 / 181 (100.0%, 95% CI 97.9–100.0) | 134 / 139 (96.4%, 95% CI 91.9–98.5) |
+| Rank 1-100 | 83 / 83 (100.0%, 95% CI 95.6–100.0) | 46 / 64 (71.9%, 95% CI 59.9–81.4) |
+| Rank 101-1000 | 524 / 526 (99.6%, 95% CI 98.6–99.9) | 273 / 389 (70.2%, 95% CI 65.5–74.5) |
+
+Where a review is visibly required (RQ4 secondary), the median share of the 50 merged pull
+requests without an approval by someone else is 2%.
+
+### Measurement check
+
+The 40 projects drawn with seed 20261114 were checked by hand against their release
+workflows, live environment settings and the PyPI provenance of the latest release.
+
+| Recorded class | Agrees |
+|---|---|
+| Path of the latest release | 40 / 40 (100.0%, 95% CI 91.2–100.0) |
+| Configured gate | 39 / 40 (97.5%, 95% CI 87.1–99.6) |
+| Reviewer status | 37 / 40 (92.5%, 95% CI 80.1–97.4) |
+| All three | 36 / 40 (90.0%, 95% CI 76.9–96.0) |
+
+The four disagreements, none of which was corrected in the data:
+
+- **Gate (1 project).** An environment for TestPyPI matched the name rule (`pypi`) and gave
+  G0; the release to PyPI uses no environment, so NE describes the project.
+- **Reviewers (3 projects).** Reviewers were counted as dormant who had been active in the
+  repository within 90 days in ways the method does not read: issue comments (2 projects),
+  and reviews on pull requests outside the 50 most recent merged ones (1 project). In each
+  case the method overstated the number of dormant reviewers; one of the three projects
+  has no dormant reviewer by the broader reading.
+
+The reviewer disagreements all go one way: the dormant-reviewer shares of RQ3 are upper
+estimates of inactivity as a person reading the repository would judge it.
+
+### Expectations
+
+| Stated before the data | Result |
+|---|---|
+| V2 for under 5% of projects | 0.3% |
+| U the largest path class | yes, 45.5% |
+| G2 under 10% of projects | 1.3% |
+| NE the largest configured class | yes, 47.9% |
+| A single human publisher in more than a third of projects with any | 70.4% |
+| Dormant solo authority in fewer than 5% of projects | 4.6% (interval 3.2–6.6 includes 5) |
+
+### Disclosure
+
+Of the 28 projects with dormant solo authority, 22 were told privately on 2026-11-14,
+with publication announced for no earlier than 2026-12-16: 19 through GitHub private
+vulnerability reporting and 3 through the contact in their security policy. 5 have neither
+and were not contacted. 1 was not told, see Deviations.
+
+By 2026-12-12, four weeks later, the maintainers had closed 13 of the 19 reports and 6
+were still open. Maintainers of 10 projects replied:
+
+- 2 acted on the message (one turned on prevent self-review, one agreed the named
+  reviewers could be dropped);
+- 6 saw no problem to fix: the reviewer is trusted or active elsewhere (2), the project has
+  a single active maintainer, so a second approver does not exist (2), or the finding is a
+  configuration choice and not a vulnerability (2);
+- 1 thanked for the message and considers the reviewers trustworthy;
+- 1 no longer accepts reports through this channel.
+
+Two points from the replies bear on the method. A 90-day threshold was called short: one
+maintainer suggested a year, the interval at which their release approvers are confirmed
+elsewhere; the 180-day sensitivity analysis is the closest this study has. And several
+maintainers objected to private vulnerability reporting as the channel for a configuration
+finding; the protocol prescribed it, and a future study should use another.
+
+The publishing environments were read again on that day. Of the 22 projects told, 6 had
+changed the setting the message was about:
+
+- 3 removed one or more of the reviewers named in the message;
+- 1 removed every named reviewer and turned on prevent self-review;
+- 1 kept its reviewers and turned on prevent self-review;
+- 1 no longer has the environment.
+
+None of the 6 projects that were not told changed theirs. The comparison is small and not
+randomized, and the study does not claim the messages caused the changes. The data were
+not changed: projects are measured at T0.
+
+### Interpretation
+
+- A two-person rule over publishing is rare where it can be observed: 2 of 609 latest releases
+  were seen passing through one, and 8 projects configure one. This is a statement about
+  what is observable: for 277 projects (45.5%) no file of the latest release is attested,
+  and they may publish under controls this study cannot see.
+- Configuring a gate and using it are close but not the same: most projects with a gated
+  environment published through it, while 3 of the 8 projects with a two-person gate had a
+  latest release with no attestation.
+- Where publishers are visible on GitHub, one person publishing is the norm (70.4%), and
+  nearly universal for repositories owned by a user account.
+- Named reviewers are often not active in the repository: about half of the projects that
+  name users have one with no activity seen in 90 days, an upper estimate given the
+  measurement check. Dormant solo authority concerns 28 projects.
+- Code review rests on one person in practice in about half of the projects where it is
+  used enough to measure.
